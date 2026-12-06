@@ -23,6 +23,36 @@
   z-index: 300700 !important;
 }
 
+.a-my-island-view .a-my-island-skill-management-nav {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--a-my-island-journey-border, #e8ddbd);
+  border-radius: 16px;
+  background: var(--a-my-island-journey-raised, #fffcf5);
+}
+.a-my-island-view .a-my-island-skill-sort-list { display: grid; gap: 8px; margin-top: 12px; }
+.a-my-island-view .a-my-island-skill-sort-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--a-my-island-journey-border, #e8ddbd);
+  border-radius: 12px;
+  background: var(--a-my-island-journey-raised, #fffcf5);
+}
+.a-my-island-view .a-my-island-skill-sort-name { overflow-wrap: anywhere; font-weight: 700; }
+.a-my-island-view .a-my-island-skill-sort-number { color: #92774e; text-align: center; }
+.a-my-island-view .a-my-island-skill-sort-handle { display: grid; place-items: center; width: 32px; height: 32px; padding: 4px; cursor: grab; touch-action: none; }
+.a-my-island-view .a-my-island-skill-sort-handle > svg { width: 20px; height: 20px; pointer-events: none; }
+.a-my-island-view .a-my-island-skill-sort-row.is-dragging { opacity: .45; }
+.a-my-island-view .a-my-island-skill-sort-row.is-drop-target { border-color: #83aa72; background: #e4f0cb; }
+.a-my-island-view .a-my-island-skill-sort-row.is-drop-target { box-shadow: inset 0 3px #83aa72; }
+.a-my-island-view .a-my-island-skill-sort-row.is-drop-after { box-shadow: inset 0 -3px #83aa72; }
+
 .a-my-island-view-host {
   min-width: 0;
   min-height: 0;
@@ -1853,6 +1883,10 @@
 }
 
 .a-my-island-view .a-my-island-immersive-option {
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1865,6 +1899,18 @@
   font-family: var(--font-interface);
   font-size: 14px;
   font-weight: 850;
+}
+
+.a-my-island-view .a-my-island-immersive-option[aria-checked="true"] {
+  border-color: #83aa72;
+  background: #e4f0cb;
+}
+.a-my-island-view .a-my-island-immersive-option:disabled { opacity: .65; cursor: wait; }
+.a-my-island-view.is-immersive-mode.is-immersive-hide-journey-tasks .a-my-island-journey-daily-canvas,
+.a-my-island-view.is-immersive-mode.is-immersive-hide-minimap .a-my-island-work-minimap,
+.a-my-island-view.is-immersive-mode.is-immersive-hide-status-filter .a-my-island-work-hidden-filter-summary,
+.a-my-island-view.is-immersive-mode.is-immersive-hide-footsteps .a-my-island-journey-bottom-footsteps {
+  display: none;
 }
 
 .a-my-island-view
@@ -16152,6 +16198,14 @@
 .a-my-island-view .a-my-island-newspaper-detail-body p { margin: 0 0 1em; white-space: pre-wrap; }
 .a-my-island-view .a-my-island-newspaper-detail-body p:last-child { margin-bottom: 0; }
 .a-my-island-view .a-my-island-newspaper-detail-actions { display: flex; flex-wrap: nowrap; gap: 8px; }
+.a-my-island-view .a-my-island-newspaper-list .a-my-island-newspaper-loading-status { width: 100%; box-sizing: border-box; flex: 0 0 auto; padding: 24px 12px; color: var(--imt-red-dark); font-size: 20px; font-weight: 750; line-height: 1.6; text-align: center; }
+.a-my-island-view .a-my-island-newspaper-layout.is-restoring-page { visibility: hidden; }
+.a-my-island-view .a-my-island-newspaper-help-settings { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--imt-border); border-radius: 10px; background: var(--imt-paper-white); }
+.a-my-island-view .a-my-island-newspaper-help-choices { flex-wrap: wrap; }
+.a-my-island-view .a-my-island-newspaper-help-choices .a-my-island-newspaper-detail-action { flex: 0 0 76px; width: 76px; }
+.a-my-island-view .a-my-island-newspaper-help-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(120px, 100%), 1fr)); gap: 10px; }
+.a-my-island-view .a-my-island-newspaper-help-cards .a-my-island-newspaper-card { display: grid; align-content: center; min-height: 88px; padding: 12px; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+.a-my-island-view .a-my-island-newspaper-help-cards .a-my-island-newspaper-card.is-active { border-color: var(--imt-red); background: var(--imt-red-soft); color: var(--imt-red-dark); }
 .a-my-island-view .a-my-island-newspaper-online-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .a-my-island-view .a-my-island-newspaper-refresh-button { display: grid; place-items: center; box-sizing: border-box; width: 32px; height: 32px; min-width: 32px; padding: 0; border: 1px solid var(--imt-border); border-radius: 8px; background: var(--imt-paper-white); color: var(--imt-red-dark); }
 .a-my-island-view .a-my-island-newspaper-refresh-button svg { width: 18px; height: 18px; }
@@ -27348,7 +27402,7 @@
 
 .a-my-island-view .a-my-island-sound-settings-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
   padding: 10px 16px;
   border-bottom: 1px solid rgb(180 133 77 / 20%);
@@ -28567,7 +28621,7 @@
 .a-my-island-view .a-my-island-journey-daily-heading-box { display: flex; align-items: center; gap: 14px; }
 .a-my-island-view .a-my-island-journey-daily-heading-copy { display: grid; min-width: 0; gap: 5px; }
 .a-my-island-view .a-my-island-journey-daily-canvas { --a-my-island-journey-surface: #fff7e6; --a-my-island-journey-raised: #fffcf5; --a-my-island-journey-border: #e8ddbd; --a-my-island-journey-text: #443d35; --a-my-island-journey-green: #4e7845; --a-my-island-journey-green-soft: #e4f0d9; --a-my-island-journey-icon-green: #659b56; position: absolute; z-index: 8002; left: calc(var(--a-my-island-left-info-width) + 8px); top: 126px; bottom: 110px; display: flex; flex-direction: column; align-items: center; gap: 4px; overflow: auto; scrollbar-width: thin; font-family: var(--font-interface); }
-.a-my-island-view:not(:has(.a-my-island-player-sidebar)) .a-my-island-journey-daily-canvas, .a-my-island-view.is-immersive-mode.is-immersive-hide-player-sidebar .a-my-island-journey-daily-canvas, .a-my-island-view .a-my-island-journey-daily-canvas.is-hidden { display: none; }
+.a-my-island-view:not(:has(.a-my-island-player-sidebar)) .a-my-island-journey-daily-canvas, .a-my-island-view .a-my-island-journey-daily-canvas.is-hidden { display: none; }
 .a-my-island-view .a-my-island-journey-daily-canvas-button { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 0 0 auto; width: 80px; height: auto; padding: 3px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #fff1c9 !important; text-shadow: 0 1px 1px rgb(74 45 24 / 58%), 0 2px 4px rgb(74 45 24 / 34%); font-size: 11px; font-weight: 800; zoom: var(--a-my-island-daily-canvas-scale, 1); }
 .a-my-island-view .a-my-island-journey-daily-canvas-button:is(:hover, :focus-visible, :active) { background: transparent; box-shadow: none; color: #fff1c9 !important; }
 .a-my-island-view .a-my-island-journey-daily-canvas-button .a-my-island-journey-project-progress { text-shadow: none; }
@@ -30073,3 +30127,146 @@
 .a-my-island-view .a-my-island-canvas-footstep-appearance { display: grid; gap: 9px; }
 
 .a-my-island-view .a-my-island-work-node-card.is-footstep.is-selected .a-my-island-canvas-footstep-card button.a-my-island-canvas-footstep-check { pointer-events: auto; cursor: pointer; }
+.a-my-island-view .a-my-island-alarm-number-row { grid-template-columns: minmax(0, 1fr) 52px 32px; }
+.a-my-island-view .a-my-island-alarm-number-row > input[type="range"] { width: 100%; min-width: 0; }
+.a-my-island-view .a-my-island-alarm-number-row > input[type="number"] { box-sizing: border-box; width: 52px; min-width: 0; }
+.a-my-island-view .a-my-island-alarm-number-row > button { grid-column: auto; justify-self: center; width: 32px; height: 32px; padding: 6px; display: grid; place-items: center; }
+.a-my-island-view .a-my-island-alarm-number-row > button svg { width: 18px; height: 18px; }
+
+.a-my-island-view .a-my-island-journey-settings-group .a-my-island-alarm-number-row { grid-template-columns: minmax(0, 1fr) 52px 32px; }
+.a-my-island-view .a-my-island-journey-settings-group .a-my-island-alarm-number-row > button { grid-column: auto; justify-self: center; width: 32px; height: 32px; padding: 6px; display: grid; place-items: center; }
+.a-my-island-view button.a-my-island-alarm-repeat-choice.is-active { background: #e4f0d9; border-color: #81a96b; color: #416638; box-shadow: inset 0 0 0 1px #9cbe86; }
+.a-my-island-view button.a-my-island-alarm-repeat-choice:focus-visible { outline: 2px solid #9cbe86; outline-offset: 2px; }
+
+/* Skill statistics: calendar heatmaps, independent from record editors. */
+.a-my-island-view .a-my-island-skill-stats-layout { display:grid; grid-template-columns:80px minmax(0,1fr); align-items:stretch; gap:12px; flex:0 0 auto; min-width:0; }
+.a-my-island-view .a-my-island-journey-list:has(> .a-my-island-skill-stats-layout) > .a-my-island-skill-page-tools { flex:0 0 auto; }
+.a-my-island-view .a-my-island-skill-stats-content { display:flex; flex-direction:column; gap:12px; min-width:0; }
+.a-my-island-view .a-my-island-skill-heat-controls,
+.a-my-island-view .a-my-island-skill-heat-scope { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+.a-my-island-view .a-my-island-skill-stats-layout > .a-my-island-skill-heat-scope { flex-direction:column; flex-wrap:nowrap; align-items:center; align-self:stretch; min-width:0; min-height:0; margin:0; padding:8px 4px; overflow-x:hidden; overflow-y:auto; border:1px solid #dce5c5; border-radius:14px; background:#f2f5e8; }
+.a-my-island-view .a-my-island-skill-heat-scope > .a-my-island-journey-setting-choice { flex:0 0 68px; width:68px; height:68px; padding:5px 3px; font-size:11px; }
+.a-my-island-view .a-my-island-skill-heat-scope .a-my-island-journey-setting-icon,
+.a-my-island-view .a-my-island-skill-heat-scope .a-my-island-journey-setting-icon svg { width:20px; height:20px; }
+.a-my-island-view .a-my-island-skill-heat-scope .a-my-island-skill-heat-illustration { width:28px; height:28px; }
+.a-my-island-view .a-my-island-skill-heat-scope .a-my-island-journey-setting-icon img { display:block; width:28px; height:28px; max-width:none; object-fit:contain; }
+.a-my-island-view .a-my-island-skill-page-group .a-my-island-journey-shop-button > span:first-child { display:grid; place-items:center; flex:none; width:18px; height:18px; line-height:0; }
+.a-my-island-view .a-my-island-skill-page-group .a-my-island-journey-shop-button > span:last-child { display:block; line-height:18px; }
+.a-my-island-view .a-my-island-skill-heat-toolbar { display:flex; flex:0 0 auto; flex-wrap:wrap; align-items:center; gap:8px 16px; margin:0; }
+.a-my-island-view .a-my-island-skill-heat-toolbar > .a-my-island-skill-heat-controls { gap:6px; margin:0; }
+.a-my-island-view .a-my-island-skill-heat-toolbar .a-my-island-journey-setting-choice { flex:0 0 58px; width:58px; height:52px; padding:4px 2px; font-size:10px; }
+.a-my-island-view .a-my-island-skill-heat-toolbar .a-my-island-journey-setting-icon,
+.a-my-island-view .a-my-island-skill-heat-toolbar .a-my-island-journey-setting-icon svg { width:20px; height:20px; }
+.a-my-island-view .a-my-island-skill-heat-period-nav { justify-content:center; align-items:center; margin:0; gap:6px; }
+.a-my-island-view .a-my-island-skill-heat-period-nav > button { min-height:30px; margin:0; padding:4px 9px; }
+.a-my-island-view .a-my-island-skill-heat-controls,
+.a-my-island-view .a-my-island-skill-heat-summary,
+.a-my-island-view .a-my-island-skill-heat-card { flex-shrink:0; }
+.a-my-island-view .a-my-island-skill-heat-card { padding:16px; margin:14px 0; min-width:0; border:1px solid #dcc99e; border-radius:20px; background:#fff9e9; box-shadow:inset 0 0 0 2px #fffdf5; }
+.a-my-island-view .a-my-island-skill-heat-summary { display:grid; gap:7px; padding:16px 14px; border:1px solid #dcc99e; border-radius:18px; background:#fff9e9; box-shadow:inset 0 0 0 2px #fffdf5; color:#655742; text-align:center; }
+.a-my-island-view .a-my-island-skill-heat-summary-date { font-size:17px; line-height:1.35; font-weight:800; color:#765832; }
+.a-my-island-view .a-my-island-skill-heat-summary-name { font-size:14px; line-height:1.35; font-weight:700; color:#557b47; overflow-wrap:anywhere; }
+.a-my-island-view .a-my-island-skill-heat-summary-stats { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; }
+.a-my-island-view .a-my-island-skill-heat-summary-stat { display:flex; align-items:baseline; justify-content:center; gap:5px; flex:1 1 110px; min-width:0; padding:8px 10px; border:1px solid #e9d9b5; border-radius:12px; background:#fffdf5; white-space:nowrap; }
+.a-my-island-view .a-my-island-skill-heat-summary-value { font-size:24px; line-height:1.15; font-weight:850; color:#4f8048; font-variant-numeric:tabular-nums; }
+.a-my-island-view .a-my-island-skill-heat-summary-unit { font-size:12px; font-weight:700; color:#82735a; }
+.a-my-island-view .a-my-island-skill-heat-block { min-width:0; margin:0; }
+.a-my-island-view .a-my-island-skill-heat-block > .a-my-island-skill-heat-card { margin:0; }
+.a-my-island-view .a-my-island-skill-heat-card-title { text-align:center; font-size:16px; }
+.a-my-island-view .a-my-island-skill-heat-legend { display:flex; align-items:center; flex-wrap:wrap; gap:7px 12px; margin-top:12px; padding:10px 12px; border:1px solid #e5d5b2; border-radius:14px; background:#fffdf5; color:#72654c; font-size:11px; line-height:1.4; }
+.a-my-island-view .a-my-island-skill-heat-legend-title { margin-right:4px; font-weight:800; color:#725535; }
+.a-my-island-view .a-my-island-skill-heat-legend-item { display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+.a-my-island-view .a-my-island-skill-heat-legend .a-my-island-skill-heat-cell { flex:none; cursor:default; }
+.a-my-island-view .a-my-island-skill-heat-scroll { overflow-x:auto; padding:10px 2px; overscroll-behavior-x:contain; }
+.a-my-island-view .a-my-island-skill-heat-grid { display:grid; grid-auto-flow:column; grid-template-columns:none; grid-template-rows:repeat(7,16px); grid-auto-columns:16px; gap:4px; width:max-content; }
+.a-my-island-view .a-my-island-skill-heat-grid.is-year { grid-auto-flow:column; grid-template-columns:none; grid-template-rows:repeat(7,16px); grid-auto-columns:16px; gap:4px; width:max-content; }
+.a-my-island-view .a-my-island-skill-heat-weekdays { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin-bottom:7px; font-size:12px; color:#82745e; text-align:center; }
+.a-my-island-view .a-my-island-skill-heat-months { display:grid; width:max-content; gap:4px; padding:0 0 8px 30px; font-size:12px; color:#82745e; }
+.a-my-island-view .a-my-island-skill-heat-months > span { white-space:nowrap; }
+.a-my-island-view .a-my-island-skill-heat-months > .is-current-month { color:var(--a-my-island-skill-heat-highlight,#d5aa53); font-weight:800; }
+.a-my-island-view .a-my-island-skill-heat-year-layout { display:flex; align-items:flex-start; gap:6px; width:max-content; }
+.a-my-island-view .a-my-island-skill-heat-year-weekdays { display:grid; grid-template-rows:repeat(7,16px); gap:4px; width:24px; font-size:10px; line-height:16px; color:#82745e; }
+.a-my-island-view .a-my-island-skill-heat-cell { display:block; width:16px; min-width:16px; max-width:16px; height:16px; min-height:16px; max-height:16px; aspect-ratio:1; padding:0; margin:0; border:1px solid #e2dfcf; border-radius:2px; background:var(--a-my-island-skill-heat-empty,#edece4); color:#524d3c; font:inherit; box-sizing:border-box; box-shadow:none; cursor:pointer; }
+.a-my-island-view .a-my-island-skill-heat-grid.is-year .a-my-island-skill-heat-cell { width:16px; height:16px; min-height:16px; aspect-ratio:1; padding:0; border-radius:2px; }
+.a-my-island-view .a-my-island-skill-heat-cell.level-1 { background:color-mix(in srgb,var(--a-my-island-skill-heat-base,#477f40) 30%,white); border-color:color-mix(in srgb,var(--a-my-island-skill-heat-base,#477f40) 42%,white); }
+.a-my-island-view .a-my-island-skill-heat-cell.level-2 { background:color-mix(in srgb,var(--a-my-island-skill-heat-base,#477f40) 52%,white); border-color:color-mix(in srgb,var(--a-my-island-skill-heat-base,#477f40) 64%,white); }
+.a-my-island-view .a-my-island-skill-heat-cell.level-3 { background:color-mix(in srgb,var(--a-my-island-skill-heat-base,#477f40) 76%,white); border-color:var(--a-my-island-skill-heat-base,#477f40); color:#fff; }
+.a-my-island-view .a-my-island-skill-heat-cell.level-4 { background:var(--a-my-island-skill-heat-base,#477f40); border-color:color-mix(in srgb,var(--a-my-island-skill-heat-base,#477f40) 80%,black); color:#fff; }
+.a-my-island-view .a-my-island-skill-heat-cell.is-current-month { box-shadow:inset 0 0 0 1px var(--a-my-island-skill-heat-highlight,#d5aa53); }
+.a-my-island-view .a-my-island-skill-heat-cell.level--1 { background:#f2c8ad; border-color:#d79976; color:#78492e; }
+.a-my-island-view .a-my-island-skill-heat-cell:disabled { opacity:.3; cursor:default; }
+.a-my-island-view .a-my-island-skill-heat-cell[aria-pressed="true"],
+.a-my-island-view .a-my-island-skill-heat-cell:focus-visible { outline:2px solid #b99348; outline-offset:2px; }
+.a-my-island-view .a-my-island-skill-heat-details { min-height:24px; margin:6px 0; color:#6b5c43; font-size:13px; line-height:1.6; }
+.a-my-island-view .a-my-island-skill-heat-color-field { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:40px; color:#725535; font-weight:650; }
+.a-my-island-view .a-my-island-skill-heat-color-field > input { box-sizing:border-box; flex:0 0 54px; width:54px; height:36px; padding:3px; border:1px solid #e1d1ac; border-radius:10px; background:#fffdf5; cursor:pointer; }
+.a-my-island-view .a-my-island-skill-heat-color-field > input:focus-visible { outline:none; border-color:#94b875; box-shadow:0 0 0 3px rgb(148 184 117 / 20%); }
+.a-my-island-view .a-my-island-skill-heat-settings-actions { display:flex; flex-wrap:wrap; gap:8px; }
+
+.a-my-island-view .a-my-island-footstep-alarm-overlay { z-index: 300700; display: block; padding: 0; background: transparent; backdrop-filter: none; pointer-events: none; }
+.a-my-island-view .a-my-island-footstep-alarm-dialog { position: absolute; top: 88px; right: 18px; width: min(400px, calc(100% - 36px)); max-height: calc(100% - 106px); overflow-y: auto; overflow-x: hidden; display: grid; align-content: start; justify-items: stretch; gap: 10px; padding: 16px; border-radius: 20px; box-shadow: 0 8px 24px rgb(92 76 42 / 25%), 0 0 0 2px #e5c77e, inset 0 1px 0 #fff; pointer-events: auto; scrollbar-gutter: stable; }
+.a-my-island-view .a-my-island-footstep-alarm-heading { display: flex; align-items: center; justify-content: center; gap: 8px; color: #79532e; font-size: 13px; font-weight: 800; letter-spacing: .05em; }
+.a-my-island-view .a-my-island-footstep-alarm-heading-icon { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #d9bf81; border-radius: 50%; background: #f8e5b1; color: #8d662d; }
+.a-my-island-view .a-my-island-footstep-alarm-heading-icon svg { width: 17px; height: 17px; }
+.a-my-island-view .a-my-island-journey-settings-group.a-my-island-footstep-alarm-item { gap: 9px; border-color: #e3c98e; background: #fff9e9; box-shadow: inset 0 1px 0 #fff; }
+.a-my-island-view .a-my-island-footstep-alarm-task-name { color: #684524; text-align: center; font-size: 19px; line-height: 1.35; font-weight: 850; overflow-wrap: anywhere; }
+.a-my-island-view .a-my-island-footstep-alarm-source { color: #897457; text-align: center; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.a-my-island-view .a-my-island-footstep-alarm-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.a-my-island-view .a-my-island-footstep-alarm-actions > button { min-width: 0; height: auto; min-height: 36px; padding: 6px 3px; white-space: normal; font-size: 11px; line-height: 1.25; }
+.a-my-island-view .a-my-island-footstep-alarm-actions > button:first-child { border-color: #95be80; background: #e5f2d8; color: #456b3d; }
+.a-my-island-view .a-my-island-footstep-alarm-more-button[aria-expanded="true"] { border-color: #d6ad60; background: #fff0c8; color: #765225; }
+.a-my-island-view .a-my-island-footstep-alarm-more-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid #e7d8b7; }
+.a-my-island-view .a-my-island-footstep-alarm-more-actions[hidden] { display: none; }
+.a-my-island-view .a-my-island-footstep-alarm-more-actions > button { min-width: 0; height: auto; padding: 6px 9px; white-space: normal; font-size: 11px; }
+.a-my-island-view .a-my-island-journey-today-alarm-panel { display: grid; align-content: start; gap: 12px; min-width: 0; }
+.a-my-island-view .a-my-island-journey-today-alarm-summary { padding: 9px 12px; border: 1px solid #e6d7b7; border-radius: 11px; background: #fff9e8; color: #765b38; font-size: 12px; font-weight: 700; }
+.a-my-island-view .a-my-island-journey-today-alarm-timeline { position: relative; display: grid; gap: 12px; min-width: 0; padding-left: 22px; }
+.a-my-island-view .a-my-island-journey-today-alarm-timeline::before { position: absolute; top: 10px; bottom: 12px; left: 8px; width: 2px; border-radius: 2px; background: #d4bd91; content: ""; }
+.a-my-island-view .a-my-island-journey-today-alarm-item { position: relative; display: grid; gap: 6px; min-width: 0; }
+.a-my-island-view .a-my-island-journey-today-alarm-item::before { position: absolute; box-sizing: border-box; top: 2px; left: -21px; width: 16px; height: 16px; border: 2px solid #fff9e8; border-radius: 50%; background: #78a866; box-shadow: 0 0 0 1px #a9c38f; content: ""; }
+.a-my-island-view .a-my-island-journey-today-alarm-item.is-past::before { background: #c6ae81; box-shadow: 0 0 0 1px #d7c8a8; }
+.a-my-island-view .a-my-island-journey-today-alarm-time-row { display: flex; align-items: center; gap: 8px; min-height: 20px; }
+.a-my-island-view .a-my-island-journey-today-alarm-time { color: #667f54; font-size: 13px; font-weight: 850; line-height: 20px; font-variant-numeric: tabular-nums; }
+.a-my-island-view .a-my-island-journey-today-alarm-status { padding: 2px 7px; border: 1px solid #d5dfc5; border-radius: 999px; background: #f0f5e7; color: #648052; font-size: 10px; font-weight: 750; line-height: 1.2; white-space: nowrap; }
+.a-my-island-view .a-my-island-journey-today-alarm-item.is-past .a-my-island-journey-today-alarm-status { border-color: #e2d4b7; background: #f7efe0; color: #937a52; }
+.a-my-island-view .a-my-island-journey-today-alarm-card { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-width: 0; padding: 10px 11px; border: 1px solid #e2d1a9; border-radius: 14px; background: #fff9ec; box-shadow: 0 2px 6px rgb(111 86 49 / 9%); }
+.a-my-island-view .a-my-island-journey-today-alarm-main { display: contents; }
+.a-my-island-view .a-my-island-journey-today-alarm-main > .a-my-island-independent-checkbox { grid-column: 1; grid-row: 1; justify-self: center; align-self: start; }
+.a-my-island-view .a-my-island-journey-today-alarm-content { grid-column: 2; grid-row: 1; min-width: 0; }
+.a-my-island-view .a-my-island-journey-today-alarm-title { color: #60401f; font-size: 13px; font-weight: 800; line-height: 1.4; overflow-wrap: anywhere; }
+.a-my-island-view .a-my-island-journey-today-alarm-item.is-done .a-my-island-journey-today-alarm-title { color: #928b79; text-decoration: line-through; }
+.a-my-island-view .a-my-island-journey-today-alarm-source { margin-top: 3px; color: #927e60; font-size: 11px; overflow-wrap: anywhere; }
+.a-my-island-view .a-my-island-journey-today-alarm-locate { grid-column: 3; grid-row: 1; display: inline-flex; align-items: center; gap: 4px; justify-self: end; align-self: center; height: 28px; min-width: 0; padding: 4px 8px; font-size: 11px; white-space: nowrap; }
+.a-my-island-view .a-my-island-journey-today-alarm-locate svg { width: 14px; height: 14px; }
+.a-my-island-view details[data-footstep-alarm] .a-my-island-journey-setting-choices[hidden] { display: none; }
+
+.a-my-island-view details.a-my-island-task-alarm-card { display: block; padding: 0; border: 1px solid #e5d8b6; border-radius: 14px; background: #fff8e7; overflow: hidden; }
+.a-my-island-view .a-my-island-task-alarm-summary { display: flex; align-items: center; gap: 10px; list-style: none; padding: 12px; cursor: pointer; user-select: none; }
+.a-my-island-view .a-my-island-task-alarm-summary::-webkit-details-marker { display: none; }
+.a-my-island-view .a-my-island-task-alarm-emblem { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border: 1px solid #ddcfb1; border-radius: 12px; background: #f1ead7; color: #968365; }
+.a-my-island-view .a-my-island-task-alarm-emblem svg { width: 23px; height: 23px; }
+.a-my-island-view .is-alarm-enabled .a-my-island-task-alarm-emblem { background: #e7f1d7; border-color: #a6c18a; color: #61844a; }
+.a-my-island-view .a-my-island-task-alarm-caption { display: grid; gap: 4px; min-width: 0; flex: 1; color: #725535; font-size: 13px; font-weight: 700; }
+.a-my-island-view .a-my-island-task-alarm-state { font-size: 11px; line-height: 1.4; font-weight: 500; color: #8e8168; overflow-wrap: anywhere; }
+.a-my-island-view .is-alarm-enabled .a-my-island-task-alarm-state { color: #5d7f47; }
+.a-my-island-view .a-my-island-task-alarm-arrow { display: grid; place-items: center; width: 22px; height: 22px; color: #998565; flex: none; }
+.a-my-island-view details[open] > .a-my-island-task-alarm-summary .a-my-island-task-alarm-arrow { transform: rotate(180deg); }
+.a-my-island-view .a-my-island-task-alarm-card > .a-my-island-route-relation-box { margin: 0 10px 10px; }
+.a-my-island-view .a-my-island-task-alarm-summary:hover { background: #f7f0dc; }
+.a-my-island-view .a-my-island-task-alarm-summary:focus-visible { outline: 2px solid #9dbd83; outline-offset: -3px; border-radius: 12px; }
+.a-my-island-view .a-my-island-task-alarm-card .a-my-island-task-alarm-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.a-my-island-view .a-my-island-task-alarm-modes > button { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; min-width: 0; min-height: 62px; padding: 6px 3px; white-space: normal; font-size: 11px; }
+.a-my-island-view .a-my-island-task-alarm-mode-icon { order: -1; display: grid; place-items: center; }
+.a-my-island-view .a-my-island-task-alarm-mode-icon svg { width: 22px; height: 22px; }
+.a-my-island-view .a-my-island-task-alarm-preview { display: flex; gap: 8px; padding: 9px; border-radius: 10px; background: #eef3e3; border: 1px solid #d8e2c8; }
+.a-my-island-view .a-my-island-task-alarm-preview-icon { color: #708b59; flex: none; }
+.a-my-island-view .a-my-island-task-alarm-preview-icon svg { width: 17px; height: 17px; }
+
+.a-my-island-view details.a-my-island-task-alarm-card { flex: 0 0 auto; min-height: min-content; }
+.a-my-island-view .a-my-island-task-alarm-card[open] > .a-my-island-route-relation-box { max-height: min(420px, 45vh); overflow-y: auto; overflow-x: hidden; scrollbar-gutter: stable; overscroll-behavior-y: contain; box-sizing: border-box; }
+.a-my-island-view .a-my-island-journey-settings-group.a-my-island-footstep-alarm-toggle { flex-direction: row; align-items: center; gap: 10px; cursor: pointer; }
+.a-my-island-view .a-my-island-footstep-alarm-toggle > .a-my-island-independent-checkbox { flex: 0 0 auto; }
+.a-my-island-view .a-my-island-footstep-alarm-toggle > span { flex: 1; min-width: 0; }
+.a-my-island-view .a-my-island-footstep-toolbar-group { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; max-width: 100%; box-sizing: border-box; }
+.a-my-island-view .a-my-island-footstep-toolbar-group.has-separator { border-left: 1px solid rgb(112 139 108 / 35%); padding-left: 12px; margin-left: 4px; }
+.a-my-island-view .a-my-island-journey-footstep-toolbar { flex-shrink: 0; }
