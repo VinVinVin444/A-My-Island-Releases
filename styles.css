@@ -53,6 +53,48 @@
 .a-my-island-view .a-my-island-skill-sort-row.is-drop-target { box-shadow: inset 0 3px #83aa72; }
 .a-my-island-view .a-my-island-skill-sort-row.is-drop-after { box-shadow: inset 0 -3px #83aa72; }
 
+.a-my-island-view .a-my-island-sequence-content-management-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.a-my-island-view .a-my-island-sequence-content-management-actions > .a-my-island-sequence-detail-action {
+  min-width: 0;
+  width: 100%;
+}
+.a-my-island-view .a-my-island-sequence-content-management-actions > .a-my-island-sequence-detail-action.is-active {
+  background: #f79a78;
+  border-color: #e57755;
+  color: #fff;
+}
+
+.a-my-island-view .a-my-island-sequence-group-tab-content {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.a-my-island-view .a-my-island-sequence-group-tab-content .a-my-island-work-detail-label {
+  color: #725335;
+  font-family: var(--font-interface);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.a-my-island-view .a-my-island-sequence-group-tab-content .a-my-island-work-detail-field {
+  margin: 0;
+}
+.a-my-island-view .a-my-island-work-details .a-my-island-sequence-detail-actions .a-my-island-sequence-continuous-add {
+  background: #fff0df;
+  border-color: #e3c4a4;
+  color: #5f482c;
+}
+.a-my-island-view .a-my-island-work-details .a-my-island-sequence-detail-actions .a-my-island-sequence-continuous-add.is-active {
+  background: #f79a78;
+  border-color: #e57755;
+  color: #fff;
+  box-shadow: 0 3px 8px rgb(176 82 57 / 18%);
+}
+
 .a-my-island-view-host {
   min-width: 0;
   min-height: 0;
@@ -7351,6 +7393,30 @@
   box-shadow: 0 0 0 3px rgb(125 166 100 / 14%);
 }
 .a-my-island-view .a-my-island-work-table-window-actions { display: flex; align-items: center; gap: 8px; }
+.a-my-island-view .a-my-island-canvas-footstep-window-pin {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid #fff5d8;
+  border-radius: 50%;
+  background: #dcebb9;
+  color: #53693e;
+  box-shadow: 0 3px 0 rgb(94 118 65 / 20%);
+  cursor: pointer;
+}
+.a-my-island-view .a-my-island-canvas-footstep-window-pin > svg { width: 17px; height: 17px; stroke-width: 2.6; }
+.a-my-island-view .a-my-island-canvas-footstep-window-pin:is(:hover, :focus-visible) {
+  background: #e7f1cc;
+}
+.a-my-island-view .a-my-island-canvas-footstep-window-pin.is-active,
+.a-my-island-view .a-my-island-canvas-footstep-window-pin.is-active:is(:hover, :focus-visible) {
+  border-color: #fff0d5;
+  background: #efad72;
+  color: #fff;
+}
+.a-my-island-view .a-my-island-canvas-footstep-window-pin:focus-visible { outline: 2px solid #7da664; outline-offset: 2px; }
 .a-my-island-view .a-my-island-work-table-window-mode {
   min-height: 32px;
   padding: 5px 11px;
@@ -7373,6 +7439,10 @@
   border: 0;
   border-radius: 50%;
   background: #ef8b65;
+}
+.a-my-island-view .a-my-island-canvas-footstep-window .a-my-island-work-table-window-close {
+  border: 2px solid #fff5d8;
+  box-shadow: 0 3px 0 rgb(167 78 53 / 25%);
 }
 .a-my-island-view .a-my-island-work-table-window-close-line {
   position: absolute;
@@ -12238,6 +12308,11 @@
   padding-top: 8px;
   container-type: inline-size;
 }
+.a-my-island-view .a-my-island-journey-task-text-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-top: 0;
+  margin: 4px 0 8px;
+}
 .a-my-island-view .a-my-island-work-details.is-text-content-tab .a-my-island-work-text-actions {
   gap: 5px;
   padding-top: 0;
@@ -16087,6 +16162,12 @@
 .a-my-island-view .a-my-island-newspaper-layout { position: relative; z-index: 0; isolation: isolate; display: grid; grid-template-columns: 200px minmax(0, 1fr) 320px; min-height: 0; flex: 1; }
 .a-my-island-view .a-my-island-newspaper-layout .is-hidden { display: none; }
 .a-my-island-view .a-my-island-newspaper-online { grid-column: 2 / 4; display: grid; grid-template-columns: minmax(0, 1fr) 320px; min-height: 0; }
+.a-my-island-view .a-my-island-newspaper-scroll-host { position: relative; display: flex; min-width: 0; min-height: 0; overflow: hidden; }
+.a-my-island-view .a-my-island-newspaper-scroll-host > .a-my-island-newspaper-list { flex: 1; min-width: 0; min-height: 0; padding-bottom: 64px; scrollbar-gutter: stable both-edges; }
+.a-my-island-view .a-my-island-newspaper-back-to-top { position: absolute; bottom: 14px; left: 0; right: 0; margin-inline: auto; transform: none; z-index: 2; display: grid; place-items: center; box-sizing: border-box; width: 36px; height: 36px; min-width: 36px; padding: 0; border: 1px solid #c98b84; border-radius: 50%; background: #faf9f6; color: #843b37; box-shadow: 0 2px 7px #33282226; cursor: pointer; }
+.a-my-island-view .a-my-island-newspaper-back-to-top > svg { width: 20px; height: 20px; pointer-events: none; }
+.a-my-island-view .a-my-island-newspaper-back-to-top:hover { background: #f3e1de; }
+.a-my-island-view .a-my-island-newspaper-back-to-top:focus-visible { outline: 2px solid #a6534d; outline-offset: 2px; }
 .a-my-island-view .a-my-island-newspaper-nav, .a-my-island-view .a-my-island-newspaper-list, .a-my-island-view .a-my-island-newspaper-editor { display: flex; flex-direction: column; gap: 12px; padding: 18px; overflow: auto; background: rgb(255 250 230 / 58%); }
 .a-my-island-view .a-my-island-newspaper-nav, .a-my-island-view .a-my-island-newspaper-list { border-right: 1px solid #d9c9a8; }
 .a-my-island-view .a-my-island-newspaper-card { display: block; width: 100%; text-align: left; height: auto; padding: 13px; border: 2px solid rgb(255 255 255 / 85%); border-radius: 14px; background: #fff8e2; color: #624321; box-shadow: 0 3px 0 rgb(157 119 68 / 12%); }
@@ -26518,13 +26599,13 @@
   min-width: 0;
   gap: 8px;
   padding: 10px;
-  border: 1px solid rgb(135 113 73 / 24%);
+  border: 1.5px solid rgb(135 113 73 / 42%);
   border-radius: 12px;
   background: rgb(255 251 237 / 70%);
 }
 
 .a-my-island-view .a-my-island-sequence-item-section.is-danger > .a-my-island-sequence-item-section-box {
-  border-color: rgb(184 91 75 / 28%);
+  border-color: rgb(184 91 75 / 44%);
   background: rgb(255 240 232 / 72%);
 }
 
@@ -27039,9 +27120,17 @@
 .a-my-island-view .a-my-island-sequence-start-path[readonly] {
   min-width: 0;
   cursor: default;
-  background: rgb(255 248 226 / 88%);
+  background: #fffdf7;
   color: #76502f;
   font-weight: 800;
+}
+.a-my-island-view .a-my-island-sequence-group-tab-content .a-my-island-sequence-start-path-controls > input {
+  background: #fffdf7;
+  color: #76502f;
+  font-family: var(--font-interface);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
 }
 
 .a-my-island-view .a-my-island-sequence-start-path-button {
@@ -28516,6 +28605,12 @@
 .a-my-island-view .a-my-island-journey-feedback { position: absolute; top: 88px; right: 18px; z-index: 300502; display: flex; align-items: flex-start; gap: 10px; box-sizing: border-box; width: min(320px, calc(100% - 36px)); padding: 13px; border: 2px solid #fffaf0; border-radius: 16px; background: #fff7e6; color: #514331; box-shadow: 0 5px 20px rgb(78 67 44 / 24%); font-family: var(--font-interface); }
 .a-my-island-view .a-my-island-journey-feedback-icon { display: grid; place-items: center; flex: 0 0 38px; height: 38px; border-radius: 50%; background: #e5f0d7; color: #59874c; }
 .a-my-island-view .a-my-island-journey-feedback-content { flex: 1; min-width: 0; }
+.a-my-island-view .a-my-island-journey-feedback.is-daily { border-color: #fffdf2; background: linear-gradient(135deg, #fff9e8 0%, #fff1cc 56%, #e9f5e2 100%); box-shadow: 0 5px 20px rgb(92 76 42 / 24%), 0 0 0 1px #e5c77e, inset 0 1px 0 #fff; }
+.a-my-island-view .a-my-island-journey-feedback.is-daily::before { content: ""; position: absolute; inset: 5px; border: 1px dashed rgb(193 153 72 / 38%); border-radius: 11px; pointer-events: none; }
+.a-my-island-view .a-my-island-journey-feedback.is-daily .a-my-island-journey-feedback-icon { position: relative; background: radial-gradient(circle at 35% 25%, #fff5c5, #f5c95b 68%, #e8a93d); color: #94601c; box-shadow: inset 0 0 0 2px #fff9e6, 0 0 0 1px #dba949, 0 2px 4px rgb(161 113 35 / 20%); }
+.a-my-island-view .a-my-island-journey-feedback.is-daily .a-my-island-journey-feedback-content { position: relative; }
+.a-my-island-view .a-my-island-journey-feedback.is-daily .a-my-island-journey-feedback-title { color: #80551f; text-shadow: 0 1px 0 #fffdf2; }
+.a-my-island-view .a-my-island-journey-feedback.is-daily .a-my-island-journey-feedback-detail { color: #66513b; font-weight: 600; }
 .a-my-island-view .a-my-island-journey-feedback-title { font-size: 14px; font-weight: 750; }
 .a-my-island-view .a-my-island-journey-feedback-detail { margin-top: 3px; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
 .a-my-island-view .a-my-island-journey-feedback-open { margin-top: 7px; padding: 4px 9px; height: auto; border: 1px solid #a9c894; border-radius: 8px; background: #e5f0d7; color: #456b3d; font-size: 12px; }
@@ -30270,3 +30365,41 @@
 .a-my-island-view .a-my-island-footstep-toolbar-group { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; max-width: 100%; box-sizing: border-box; }
 .a-my-island-view .a-my-island-footstep-toolbar-group.has-separator { border-left: 1px solid rgb(112 139 108 / 35%); padding-left: 12px; margin-left: 4px; }
 .a-my-island-view .a-my-island-journey-footstep-toolbar { flex-shrink: 0; }
+
+.a-my-island-view .a-my-island-sequence-detail-actions.a-my-island-sequence-content-management-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.a-my-island-view .a-my-island-sequence-detail-actions.a-my-island-sequence-content-management-actions > .a-my-island-sequence-detail-action.is-active {
+  background: #f79a78;
+  border-color: #e57755;
+  color: #fff;
+}
+
+/* 序列详情：各标签页的功能背景框共用柔和描边标准。 */
+.a-my-island-view .a-my-island-work-details.is-sequence-details :is(
+  .a-my-island-sequence-item-section-box,
+  .a-my-island-route-relation-box,
+  .a-my-island-sequence-export-row,
+  .a-my-island-sequence-rainbow-field,
+  .a-my-island-sequence-parent-alignment,
+  .a-my-island-sequence-create-direction
+) {
+  border-width: 1.5px;
+  border-color: rgb(135 113 73 / 42%);
+}
+.a-my-island-view .a-my-island-work-details.is-sequence-details :is(
+  .a-my-island-sequence-connector-setting,
+  .a-my-island-sequence-arrange-group,
+  .a-my-island-sequence-export-format-field
+),
+.a-my-island-view .a-my-island-work-details.is-sequence-details > .a-my-island-work-detail-color-field,
+.a-my-island-view .a-my-island-work-details.is-sequence-details > .a-my-island-sequence-rainbow-palette-field {
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1.5px solid rgb(135 113 73 / 42%);
+  border-radius: 12px;
+  background: rgb(255 251 237 / 70%);
+}
+.a-my-island-view .a-my-island-work-details.is-sequence-details .a-my-island-sequence-item-section.is-danger > .a-my-island-sequence-item-section-box {
+  border-color: rgb(184 91 75 / 44%);
+}
