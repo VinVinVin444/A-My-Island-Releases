@@ -7697,6 +7697,14 @@
   align-content: start;
   gap: 4px;
 }
+.a-my-island-view .a-my-island-work-table-editor.is-auto-row-height
+  .a-my-island-work-table-cell.has-task-preview:not(.is-task-editing)
+  .a-my-island-work-table-task-preview {
+  height: max-content !important;
+  min-height: 54px;
+  box-sizing: border-box;
+  grid-auto-rows: max-content;
+}
 .a-my-island-view .a-my-island-work-table-cell.is-task-editing textarea {
   isolation: isolate;
   z-index: 2;
@@ -8264,6 +8272,9 @@
   grid-auto-rows: max-content;
   align-content: start;
 }
+.a-my-island-view .a-my-island-work-details.is-route-detail-tab {
+  grid-template-rows: 28px 20px max-content;
+}
 .a-my-island-view .a-my-island-work-details.is-text-detail-tab > .a-my-island-work-details-title,
 .a-my-island-view .a-my-island-work-details.is-image-detail-tab > .a-my-island-work-details-title,
 .a-my-island-view .a-my-island-work-details.is-background-group-detail-tab > .a-my-island-work-details-title,
@@ -8311,9 +8322,10 @@
   grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 .a-my-island-view .a-my-island-work-details.is-route-detail-tab > .a-my-island-work-multi-panel-tabs {
-  height: 46px;
-  min-height: 46px;
-  grid-template-rows: minmax(0, 1fr);
+  height: 90px;
+  min-height: 90px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 .a-my-island-view .a-my-island-work-details.is-text-content-tab {
   grid-template-rows: 28px 20px 46px auto auto minmax(0, 1fr) auto;
@@ -12309,7 +12321,7 @@
   container-type: inline-size;
 }
 .a-my-island-view .a-my-island-journey-task-text-actions {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   padding-top: 0;
   margin: 4px 0 8px;
 }
@@ -13937,6 +13949,12 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+}
+
+/* The stationary canvas shell clips tools at the viewport, not at the translated layer. */
+.a-my-island-view .a-my-island-home-graph.is-node-dragging .a-my-island-home-node-control-layer,
+.a-my-island-view .a-my-island-workspace.is-node-dragging .a-my-island-work-node-controls-layer {
+  overflow: visible;
 }
 
 .a-my-island-home-connect-handle,
@@ -28494,6 +28512,20 @@
 .a-my-island-view .a-my-island-work-details.is-route-detail-tab > .a-my-island-work-multi-panel-tabs,
 .a-my-island-view .a-my-island-home-route-details > .a-my-island-work-multi-panel-tabs {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-height: 90px;
+}
+.a-my-island-view .a-my-island-work-details.is-route-detail-tab.is-multi-route-details > .a-my-island-work-multi-panel-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  height: 46px;
+  min-height: 46px;
+}
+.a-my-island-view .a-my-island-work-details.is-route-detail-tab.is-sequence-route-details > .a-my-island-work-multi-panel-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  height: 46px;
+  min-height: 46px;
 }
 
 .a-my-island-view .a-my-island-route-adjust-section {
@@ -28562,6 +28594,23 @@
   margin-top: auto;
 }
 .a-my-island-view .a-my-island-group-config-default { color: #416638; font-weight: 700; }
+.a-my-island-view .a-my-island-group-config-default-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+}
+.a-my-island-view .a-my-island-group-config-default-row > .a-my-island-group-config-default-column:first-child {
+  padding-left: 0;
+  padding-right: 8px;
+  border-left: 0;
+}
+.a-my-island-view .a-my-island-group-config-default-row .a-my-island-work-route-action {
+  min-height: 28px;
+  margin-top: auto;
+  padding: 3px 5px;
+}
 .a-my-island-view .a-my-island-group-config-actions { display: grid; gap: 3px; }
 .a-my-island-view .a-my-island-group-config-actions > .a-my-island-work-route-action {
   min-height: 24px;
@@ -30403,3 +30452,90 @@
 .a-my-island-view .a-my-island-work-details.is-sequence-details .a-my-island-sequence-item-section.is-danger > .a-my-island-sequence-item-section-box {
   border-color: rgb(184 91 75 / 44%);
 }
+
+/* 线路详情：关系、外观、批量、默认共用功能框描边。 */
+.a-my-island-view .a-my-island-work-details.is-route-detail-tab :is(.a-my-island-route-relation-box, .a-my-island-route-adjust-section) { border: 1.5px solid rgb(135 113 73 / 42%); }
+
+/* 混合多选：线路详情靠右，对齐面板按详情标准宽度向左避让10px。 */
+.a-my-island-view:has(.a-my-island-work-details.is-route-detail-tab:not(.is-hidden)) .a-my-island-work-multi-align:not(.is-hidden) {
+  right: calc(18px + min(270px, calc(100% - 36px)) + 10px);
+}
+
+/* 画布设置：独立可移动窗口，沿用设置中心标题栏与圆形操作控件。 */
+.a-my-island-view .a-my-island-island-settings-panel.is-canvas-window {
+  top: 0; left: 0; bottom: auto; box-sizing: border-box;
+  min-width: 0; min-height: 0; max-width: none; max-height: none;
+  padding: 0; gap: 14px; overflow: hidden;
+}
+.a-my-island-view .a-my-island-canvas-settings-header {
+  position: relative; display: flex; align-items: center; flex: 0 0 66px;
+  padding: 0 62px 0 22px; background: linear-gradient(135deg, #eef5d7, #e2edc4);
+  cursor: grab; touch-action: none; user-select: none;
+}
+.a-my-island-view .a-my-island-canvas-settings-header .a-my-island-island-settings-title { margin: 0; }
+.a-my-island-view .is-canvas-window > .a-my-island-node-settings-tabs { flex: 0 0 auto; margin: 0 20px; }
+.a-my-island-view .is-canvas-window > .a-my-island-node-settings-content {
+  flex: 1 1 0; min-height: 0; overflow: auto; padding: 0 20px 46px; scrollbar-gutter: stable;
+}
+.a-my-island-view .a-my-island-canvas-settings-resize {
+  position: absolute; right: 10px; bottom: 10px; z-index: 6;
+  display: grid; place-items: center; width: 30px; height: 30px; min-width: 30px;
+  padding: 0; border: 1.5px solid #b1c594; border-radius: 50%;
+  background: #fff6d8; color: #698950; box-shadow: 0 2px 6px #61542b22;
+  cursor: nwse-resize; touch-action: none;
+}
+.a-my-island-view .a-my-island-canvas-settings-resize svg { width: 17px; height: 17px; }
+.a-my-island-view .is-canvas-window.is-window-manipulating { will-change: transform; box-shadow: none; }
+.a-my-island-view .is-canvas-window.is-window-manipulating > .a-my-island-node-settings-content,
+.a-my-island-view .is-canvas-window.is-window-manipulating > .a-my-island-node-settings-tabs { pointer-events: none; }
+
+/* 画布设置复用角色设置的三列结构与导航尺寸。 */
+.a-my-island-view .is-canvas-window .a-my-island-canvas-settings-layout {
+  margin: 0 16px 44px; overflow-x: auto; min-width: 0;
+  grid-template-columns: 96px 96px minmax(280px, 1fr);
+}
+.a-my-island-view .a-my-island-canvas-settings-navigation {
+  display: flex; flex-direction: column; gap: 8px; align-items: center;
+}
+.a-my-island-view .a-my-island-canvas-settings-navigation > .is-hidden,
+.a-my-island-view .a-my-island-canvas-settings-group.is-hidden { display: none; }
+.a-my-island-view .a-my-island-canvas-settings-group {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.a-my-island-view .is-canvas-window .a-my-island-node-settings-page {
+  box-sizing: border-box; padding: 2px 8px 12px 2px; scrollbar-gutter: stable;
+}
+.a-my-island-view .is-canvas-window.is-window-manipulating > .a-my-island-canvas-settings-layout { pointer-events: none; }
+
+.a-my-island-view .is-canvas-window .a-my-island-node-settings-page {
+  overflow: hidden; padding: 0;
+}
+.a-my-island-view .is-canvas-window .a-my-island-canvas-settings-group {
+  min-height: 0; height: 100%; box-sizing: border-box; overflow: auto;
+  padding: 2px 8px 12px 2px; scrollbar-gutter: stable;
+}
+.a-my-island-view .is-canvas-window .a-my-island-canvas-settings-group > * { flex-shrink: 0; }
+
+/* 快捷键设置：复用画布设置三列窗口。 */
+.a-my-island-view .a-my-island-shortcut-settings-panel .a-my-island-shortcut-pages {
+  flex: 1 1 0; min-height: 0; overflow: hidden;
+}
+.a-my-island-view .a-my-island-shortcut-settings-panel .a-my-island-shortcut-page.is-active {
+  display: flex; flex-direction: column; height: 100%; overflow: auto;
+  box-sizing: border-box; padding: 2px 8px 12px 2px; scrollbar-gutter: stable;
+}
+.a-my-island-view .a-my-island-shortcut-settings-panel .a-my-island-shortcut-setting-row.is-hidden { display: none; }
+.a-my-island-view .a-my-island-shortcut-settings-panel .a-my-island-shortcut-setting-row {
+  grid-template-columns: minmax(0, 1fr) 64px; flex-shrink: 0;
+}
+.a-my-island-view .a-my-island-shortcut-settings-panel .a-my-island-shortcut-toggle-row { grid-template-columns: minmax(0, 1fr) 28px; }
+.a-my-island-view .a-my-island-shortcut-settings-panel .a-my-island-shortcut-setting-reset { grid-column: 1 / -1; justify-self: end; }
+.a-my-island-view .a-my-island-shortcut-help { flex: 0 0 auto; padding: 10px; border-radius: 12px; background: #eef4d9; }
+
+/* 快捷功能按业务分组，同组设置同时显示并独立保持滚动位置。 */
+.a-my-island-view .a-my-island-shortcut-settings-panel .a-my-island-shortcut-page.is-active { overflow: hidden; }
+.a-my-island-view .a-my-island-shortcut-setting-group {
+  display: flex; flex-direction: column; gap: 12px; min-height: 0;
+  flex: 1 1 0; overflow: auto; scrollbar-gutter: stable;
+}
+.a-my-island-view .a-my-island-shortcut-setting-group.is-hidden { display: none; }
